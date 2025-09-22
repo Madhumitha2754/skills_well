@@ -1,0 +1,59 @@
+const express = require("express");
+const cors = require("cors"); 
+const app = express();
+const PORT = process.env.PORT || 5000;
+app.use(express.json());
+app.use(cors());
+let users = [
+  { email_id: "sathyasri6075@gmail.com", password: "sa6075" },
+  { email_id: "yasarapubalaji777@gmail.com", password: "yasa777" },
+  { email_id: "enbashakaran04@gmail.com", password: "enba04" },
+  { email_id: "harishhari2838@gmail.com", password: "hari2838" },
+  { email_id: "ramyasreeramu2004@gmail.com ", password: "ramy2004" },
+  { email_id: "mydhilisharan4766@gmail.com", password: "mydh4766" },
+  { email_id: "thenmozhis2527@gmail.com", password: "then2527" },
+  { email_id: "asmathaslam2005@gmail.com ", password: "asma2005" },
+  { email_id: "krithika.mohan2005@gmail.com", password: "krit2005" },
+  { email_id: "slakshaya1306@gmail.com", password: "slak1306" },
+  { email_id: "durga04052005@gmail.com", password: "durg2005" },
+  { email_id: "kumarbharathi956@gmail.com", password: "kuma956" },
+  { email_id: "roshnib1103@gmail.com", password: "rosh1103" },
+  { email_id: "muthuselvan1311@gmail.com", password: "muth1311" },
+  { email_id: "950322104056@gracecoe.org", password: "95034056" },
+  { email_id: "kaviarasan0608@gmail.com", password: "kavi0608" },
+];
+app.get("/skillwell/v1/logapi/login", (req, res) => {
+  const { email_id, password } = req.query;
+
+  if (!email_id || !password) {
+    return res.status(400).json({ message: "Email and password are required" });
+  }
+
+  const user = users.find(
+    (u) => u.email_id === email_id && u.password === password
+  );
+
+  if (user) {
+    res.json({ message: "Successfully login", user });
+  } else {
+    res.status(401).json({ message: "Invalid email or password" });
+  }
+});
+app.put("/skillwell/v1/logapi/update", (req, res) => {
+  const { email_id, newPassword } = req.body;
+
+  if (!email_id || !newPassword) {
+    return res
+      .status(400)
+      .json({ message: "Email and newPassword are required" });
+  }
+
+  let user = users.find((u) => u.email_id === email_id);
+  if (user) {
+    user.password = newPassword;
+    res.json({ message: "User updated successfully", user });
+  } else {
+    res.status(404).json({ message: "User not found" });
+  }
+});
+app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));
